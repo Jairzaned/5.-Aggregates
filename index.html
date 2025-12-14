@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Aggregates - Interactive Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Custom scrollbar for table containers */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <div class="bg-blue-900 text-white p-2 rounded-lg font-bold">WPU</div>
+                        <span class="font-bold text-lg hidden sm:block">CE102: Const. Materials & Testing</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="switchTab('lecture')" id="nav-lecture" class="px-3 py-2 rounded-md text-sm font-medium text-blue-600 hover:bg-blue-50 transition">Lecture</button>
+                    <button onclick="switchTab('lab')" id="nav-lab" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-blue-50 transition">Virtual Lab</button>
+                    <button onclick="switchTab('quiz')" id="nav-quiz" class="px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-blue-50 transition">Quiz</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        
+        <!-- Header Hero -->
+        <div class="bg-gradient-to-r from-blue-900 to-blue-700 rounded-2xl p-8 mb-8 text-white shadow-lg relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white opacity-10 rounded-full blur-xl"></div>
+            <h1 class="text-3xl font-bold mb-2">Module 5: Aggregates</h1>
+            <p class="text-blue-100 max-w-2xl">Understanding the properties, classification, and testing of construction aggregates for civil engineering applications.</p>
+            <div class="mt-4 text-sm bg-blue-800 bg-opacity-50 inline-block px-3 py-1 rounded-full">
+                Instructor: Jeo T. Candil
+            </div>
+        </div>
+
+        <!-- SECTION: LECTURE -->
+        <section id="lecture-section" class="fade-in space-y-8">
+            
+            <!-- Overview Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 border-b pb-2"><i class="fas fa-book-open text-blue-600 mr-2"></i>Overview</h2>
+                <div class="prose max-w-none text-slate-600">
+                    <p class="mb-4">
+                        Construction aggregate is a broad category of medium-to-coarse particulate material used in construction, including sand, gravel, crushed stone, slag, recycled concrete, and geosynthetic aggregates. Aggregates are the most mined materials in the world.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                            <h3 class="font-bold text-blue-800 mb-2">Primary Uses</h3>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li><strong>Concrete:</strong> Acts as a filler and provides strength (60-75% of volume).</li>
+                                <li><strong>Roads/Railways:</strong> Used as base, subbase, and ballast to distribute loads.</li>
+                                <li><strong>Foundations:</strong> Provides stable structural support and drainage.</li>
+                                <li><strong>Protection:</strong> Used in retaining walls and erosion control.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-500">
+                            <h3 class="font-bold text-amber-800 mb-2">Economic Importance</h3>
+                            <p class="text-sm">Aggregates act as a low-cost volume expander. Since cement and mortar are expensive, maximizing aggregate use (without compromising strength) is economically vital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classifications -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 h-full">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fas fa-layer-group text-blue-600 mr-2"></i>Classification by Size</h3>
+                    <div class="space-y-4">
+                        <div class="group cursor-pointer p-4 rounded-lg border hover:border-blue-400 hover:bg-blue-50 transition">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-slate-700">Coarse Aggregates</h4>
+                                <span class="text-xs bg-slate-200 px-2 py-1 rounded">Retained on 4.75mm</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-2">Gravel, crushed stone. Particles predominantly larger than 4.75 mm (No. 4 sieve).</p>
+                        </div>
+                        <div class="group cursor-pointer p-4 rounded-lg border hover:border-blue-400 hover:bg-blue-50 transition">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-slate-700">Fine Aggregates</h4>
+                                <span class="text-xs bg-slate-200 px-2 py-1 rounded">Passing 4.75mm</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-2">Sand, crushed stone screenings. Particles passing the 4.75 mm sieve and retained on 75 µm (No. 200).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 h-full">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4"><i class="fas fa-cubes text-blue-600 mr-2"></i>Properties</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-slate-50 rounded text-center">
+                            <i class="fas fa-shapes text-2xl text-slate-400 mb-2"></i>
+                            <div class="text-xs font-bold uppercase text-slate-500">Shape</div>
+                            <div class="text-sm font-semibold">Angular vs Rounded</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded text-center">
+                            <i class="fas fa-braille text-2xl text-slate-400 mb-2"></i>
+                            <div class="text-xs font-bold uppercase text-slate-500">Texture</div>
+                            <div class="text-sm font-semibold">Smooth vs Rough</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded text-center">
+                            <i class="fas fa-weight-hanging text-2xl text-slate-400 mb-2"></i>
+                            <div class="text-xs font-bold uppercase text-slate-500">Density</div>
+                            <div class="text-sm font-semibold">Specific Gravity</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded text-center">
+                            <i class="fas fa-tint text-2xl text-slate-400 mb-2"></i>
+                            <div class="text-xs font-bold uppercase text-slate-500">Moisture</div>
+                            <div class="text-sm font-semibold">Absorption %</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="switchTab('lab')" class="bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg hover:bg-blue-700 transition transform hover:scale-105">
+                    Go to Virtual Lab Tests <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: VIRTUAL LAB -->
+        <section id="lab-section" class="hidden fade-in space-y-8">
+            
+            <!-- Lab Navigation Tabs -->
+            <div class="flex space-x-1 bg-slate-200 p-1 rounded-lg w-full max-w-md mx-auto mb-6">
+                <button onclick="switchLab('sieve')" id="btn-lab-sieve" class="flex-1 py-2 text-sm font-medium rounded-md bg-white shadow text-blue-700">Sieve Analysis</button>
+                <button onclick="switchLab('unitweight')" id="btn-lab-unitweight" class="flex-1 py-2 text-sm font-medium rounded-md text-slate-600 hover:bg-white hover:shadow transition">Unit Weight</button>
+            </div>
+
+            <!-- LAB 1: SIEVE ANALYSIS -->
+            <div id="lab-sieve" class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-slate-800">Sieve Analysis Calculator</h2>
+                        <button onclick="resetSieve()" class="text-xs text-red-500 hover:text-red-700 underline">Reset Data</button>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">Enter the mass retained on each sieve. The system will calculate cumulative percentages and plot the gradation curve.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Input Table -->
+                        <div class="lg:col-span-1 overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Sieve Size (mm)</th>
+                                        <th class="px-4 py-3">Mass Retained (g)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sieve-input-body">
+                                    <!-- Rows generated by JS -->
+                                </tbody>
+                                <tfoot class="bg-slate-50 font-bold">
+                                    <tr>
+                                        <td class="px-4 py-3">Total Mass</td>
+                                        <td class="px-4 py-3" id="total-mass">0 g</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            
+                            <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                                <h4 class="text-xs font-bold uppercase text-blue-800 mb-1">Fineness Modulus (FM)</h4>
+                                <div class="text-2xl font-bold text-blue-900" id="fm-result">0.00</div>
+                                <p class="text-xs text-blue-600 mt-1">Sum of Cum. % Retained (Std. Sieves) / 100</p>
+                            </div>
+                        </div>
+
+                        <!-- Graph Area -->
+                        <div class="lg:col-span-2">
+                            <div class="h-80 w-full bg-slate-50 rounded-lg border border-slate-200 p-2">
+                                <canvas id="gradationChart"></canvas>
+                            </div>
+                            <!-- Results Summary -->
+                            <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <div class="bg-white border rounded p-3 text-center">
+                                    <div class="text-xs text-slate-500">Max Size</div>
+                                    <div class="font-bold text-slate-800" id="max-size">-</div>
+                                </div>
+                                <div class="bg-white border rounded p-3 text-center">
+                                    <div class="text-xs text-slate-500">Nominal Max</div>
+                                    <div class="font-bold text-slate-800" id="nom-max-size">-</div>
+                                </div>
+                                <div class="bg-white border rounded p-3 text-center">
+                                    <div class="text-xs text-slate-500">D10 (Effective)</div>
+                                    <div class="font-bold text-slate-800" id="d10-val">-</div>
+                                </div>
+                                <div class="bg-white border rounded p-3 text-center">
+                                    <div class="text-xs text-slate-500">Cu (Unif. Coeff)</div>
+                                    <div class="font-bold text-slate-800" id="cu-val">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAB 2: UNIT WEIGHT -->
+            <div id="lab-unitweight" class="hidden space-y-6">
+                
+                <!-- Procedures Info -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+                    <h3 class="font-bold text-blue-900 mb-3">Test Procedure Selection</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <h4 class="font-bold text-sm mb-2">A. Rodding</h4>
+                            <p class="text-xs text-slate-600">For aggregates with max size ≤ 40mm. Fill in 3 layers, rodding each layer 25 times.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <h4 class="font-bold text-sm mb-2">B. Jigging</h4>
+                            <p class="text-xs text-slate-600">For aggregates with max size 40mm-100mm. Fill in 3 layers, drop measure 50mm 25 times/side.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow-sm">
+                            <h4 class="font-bold text-sm mb-2">C. Shoveling</h4>
+                            <p class="text-xs text-slate-600">Loose bulk density. Fill to overflowing with shovel, max height 50mm. Level surface.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-800 mb-4">Unit Weight & Voids Calculator</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Weight of Aggregate + Measure (G)</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <input type="number" id="uw-g" class="block w-full rounded-md border-slate-300 pl-3 pr-12 py-2 focus:border-blue-500 focus:ring-blue-500 border sm:text-sm" placeholder="e.g., 15.4">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500 sm:text-sm">kg</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Weight of Measure (T)</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <input type="number" id="uw-t" class="block w-full rounded-md border-slate-300 pl-3 pr-12 py-2 focus:border-blue-500 focus:ring-blue-500 border sm:text-sm" placeholder="e.g., 3.2">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500 sm:text-sm">kg</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Volume of Measure (V)</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <input type="number" id="uw-v" class="block w-full rounded-md border-slate-300 pl-3 pr-12 py-2 focus:border-blue-500 focus:ring-blue-500 border sm:text-sm" placeholder="e.g., 0.010">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500 sm:text-sm">m³</div>
+                                </div>
+                            </div>
+                            <hr class="border-slate-200 my-4">
+                             <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Bulk Specific Gravity (S)</label>
+                                <div class="relative rounded-md shadow-sm">
+                                    <input type="number" id="uw-s" class="block w-full rounded-md border-slate-300 pl-3 pr-12 py-2 focus:border-blue-500 focus:ring-blue-500 border sm:text-sm" placeholder="e.g., 2.65" step="0.01">
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-500 sm:text-sm">OD</div>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">Needed for % Voids calculation</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-lg flex flex-col justify-center space-y-6">
+                            <div class="text-center">
+                                <div class="text-sm font-medium text-slate-500 uppercase">Bulk Unit Weight (M)</div>
+                                <div class="text-3xl font-bold text-blue-600 mt-1" id="res-m">0.00</div>
+                                <div class="text-sm text-slate-400">kg/m³</div>
+                                <div class="text-xs font-mono text-slate-400 mt-1">M = (G - T) / V</div>
+                            </div>
+                            <div class="text-center border-t border-slate-200 pt-6">
+                                <div class="text-sm font-medium text-slate-500 uppercase">Percentage of Voids</div>
+                                <div class="text-3xl font-bold text-amber-600 mt-1" id="res-voids">0.0%</div>
+                                <div class="text-xs font-mono text-slate-400 mt-1">% = [(S×W - M) / (S×W)] × 100</div>
+                                <div class="text-xs text-slate-400 mt-1">Assuming water density W = 1000 kg/m³</div>
+                            </div>
+                            <button onclick="calcUnitWeight()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                                Calculate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION: QUIZ -->
+        <section id="quiz-section" class="hidden fade-in max-w-2xl mx-auto">
+            <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white p-6">
+                    <h2 class="text-xl font-bold">Knowledge Check</h2>
+                    <p class="text-slate-300 text-sm">Test your understanding of Module 5.</p>
+                </div>
+                
+                <div class="p-6" id="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="mb-8">
+                        <h3 class="font-bold text-lg mb-3">1. Which aggregate size is retained on the 4.75mm (No. 4) sieve?</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q1" value="wrong" class="mr-3">
+                                <span>Fine Aggregate (Sand)</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q1" value="correct" class="mr-3">
+                                <span>Coarse Aggregate (Gravel)</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q1" value="wrong" class="mr-3">
+                                <span>Silt</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="mb-8">
+                        <h3 class="font-bold text-lg mb-3">2. In the "Rodding Procedure" for Unit Weight, how many strokes are applied per layer?</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q2" value="wrong" class="mr-3">
+                                <span>15 strokes</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q2" value="correct" class="mr-3">
+                                <span>25 strokes</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q2" value="wrong" class="mr-3">
+                                <span>50 strokes</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="mb-8">
+                        <h3 class="font-bold text-lg mb-3">3. What does Fineness Modulus (FM) indicate?</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q3" value="correct" class="mr-3">
+                                <span>The average size of particles in the aggregate</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q3" value="wrong" class="mr-3">
+                                <span>The total weight of the aggregate</span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="q3" value="wrong" class="mr-3">
+                                <span>The moisture content of the aggregate</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="checkQuiz()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Submit Answers</button>
+                </div>
+                
+                <div id="quiz-results" class="hidden p-6 bg-green-50 text-center">
+                    <div class="text-4xl mb-2">🎉</div>
+                    <h3 class="text-2xl font-bold text-green-800 mb-2">Results</h3>
+                    <p class="mb-4 text-green-700">You scored <span id="score" class="font-bold">0</span>/3</p>
+                    <button onclick="resetQuiz()" class="text-sm text-green-600 underline">Try Again</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2024 Western Philippines University. Module 5: Aggregates.</p>
+            <p class="mt-2 text-xs text-slate-600">Generated for Educational Purposes.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all sections
+            ['lecture', 'lab', 'quiz'].forEach(id => {
+                document.getElementById(`${id}-section`).classList.add('hidden');
+                document.getElementById(`nav-${id}`).classList.remove('bg-blue-50', 'text-blue-600');
+                document.getElementById(`nav-${id}`).classList.add('text-gray-600');
+            });
+            // Show selected
+            document.getElementById(`${tabId}-section`).classList.remove('hidden');
+            document.getElementById(`nav-${tabId}`).classList.add('bg-blue-50', 'text-blue-600');
+            document.getElementById(`nav-${tabId}`).classList.remove('text-gray-600');
+            
+            // Re-render chart if switching to lab (fix canvas size issues)
+            if (tabId === 'lab') {
+                updateSieveCalc();
+            }
+        }
+
+        function switchLab(labId) {
+            document.getElementById('lab-sieve').classList.add('hidden');
+            document.getElementById('lab-unitweight').classList.add('hidden');
+            document.getElementById('btn-lab-sieve').classList.remove('bg-white', 'shadow', 'text-blue-700');
+            document.getElementById('btn-lab-sieve').classList.add('text-slate-600');
+            document.getElementById('btn-lab-unitweight').classList.remove('bg-white', 'shadow', 'text-blue-700');
+            document.getElementById('btn-lab-unitweight').classList.add('text-slate-600');
+
+            document.getElementById(`lab-${labId}`).classList.remove('hidden');
+            document.getElementById(`btn-lab-${labId}`).classList.add('bg-white', 'shadow', 'text-blue-700');
+            document.getElementById(`btn-lab-${labId}`).classList.remove('text-slate-600');
+        }
+
+        // --- Sieve Analysis Logic ---
+        const standardSieves = [
+            { size: 75, label: "75 mm" },
+            { size: 37.5, label: "37.5 mm" },
+            { size: 19, label: "19 mm" },
+            { size: 9.5, label: "9.5 mm" },
+            { size: 4.75, label: "4.75 mm (No. 4)" },
+            { size: 2.36, label: "2.36 mm (No. 8)" },
+            { size: 1.18, label: "1.18 mm (No. 16)" },
+            { size: 0.600, label: "600 µm (No. 30)" },
+            { size: 0.300, label: "300 µm (No. 50)" },
+            { size: 0.150, label: "150 µm (No. 100)" },
+            { size: 0, label: "Pan" }
+        ];
+
+        // Default mock data (Coarse Aggregate Sample)
+        const defaultMasses = [0, 0, 150, 450, 600, 300, 50, 0, 0, 0, 10]; 
+
+        let gradationChart = null;
+
+        function initSieveTable() {
+            const tbody = document.getElementById('sieve-input-body');
+            tbody.innerHTML = '';
+            standardSieves.forEach((sieve, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="px-4 py-2 font-medium text-slate-700">${sieve.label}</td>
+                    <td class="px-4 py-2">
+                        <input type="number" 
+                            class="sieve-input w-24 border rounded px-2 py-1 text-right focus:border-blue-500 focus:outline-none" 
+                            data-index="${index}" 
+                            value="${defaultMasses[index]}" 
+                            min="0"
+                            onchange="updateSieveCalc()">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            updateSieveCalc();
+        }
+
+        function updateSieveCalc() {
+            const inputs = document.querySelectorAll('.sieve-input');
+            let totalMass = 0;
+            let masses = [];
+            
+            inputs.forEach(input => {
+                const val = parseFloat(input.value) || 0;
+                masses.push(val);
+                totalMass += val;
+            });
+
+            document.getElementById('total-mass').innerText = totalMass.toFixed(1) + ' g';
+
+            let cumulativeRetainedMass = 0;
+            let percentPassingData = [];
+            let cumulativePercentRetainedData = []; // For FM
+            
+            masses.forEach((mass, i) => {
+                cumulativeRetainedMass += mass;
+                const cumPercentRetained = totalMass > 0 ? (cumulativeRetainedMass / totalMass) * 100 : 0;
+                const percentPassing = 100 - cumPercentRetained;
+                
+                // For Graph
+                if (standardSieves[i].size > 0) {
+                    percentPassingData.push({x: standardSieves[i].size, y: percentPassing});
+                }
+                
+                // For FM (Don't include Pan)
+                if (standardSieves[i].size > 0) {
+                    cumulativePercentRetainedData.push(cumPercentRetained);
+                }
+            });
+
+            // Calculate Fineness Modulus
+            // FM = Sum of Cumulative % Retained on STANDARD sieves / 100
+            // Standard sieves for FM are: 150, 300, 600, 1.18, 2.36, 4.75, 9.5, 19, 37.5, 75
+            // Our array `standardSieves` includes all these.
+            // Note: Pan is excluded.
+            let sumCumRetained = cumulativePercentRetainedData.reduce((a, b) => a + b, 0);
+            let fm = sumCumRetained / 100;
+            document.getElementById('fm-result').innerText = fm.toFixed(2);
+
+            // Basic Stats
+            // Nominal Max Size: First sieve with < 10% retained (approx definition for this simplified tool)
+            // Max Size: Smallest sieve that 100% passes.
+            let maxSize = "-";
+            let nomMaxSize = "-";
+            
+            // Simple logic for sizes
+            for(let i=0; i<percentPassingData.length; i++) {
+                if(percentPassingData[i].y >= 100 && i < percentPassingData.length - 1 && percentPassingData[i+1].y < 100) {
+                   maxSize = standardSieves[i].label;
+                }
+                if(percentPassingData[i].y >= 90 && percentPassingData[i].y <= 100) {
+                    // This is a rough approx for interactive demo
+                    nomMaxSize = standardSieves[i].label; 
+                }
+            }
+            // If the first sieve is 100% passing
+            if (percentPassingData[0].y === 100) maxSize = standardSieves[0].label;
+
+            document.getElementById('max-size').innerText = maxSize;
+            document.getElementById('nom-max-size').innerText = nomMaxSize;
+
+            renderChart(percentPassingData);
+        }
+
+        function renderChart(dataPoints) {
+            const ctx = document.getElementById('gradationChart').getContext('2d');
+            
+            if (gradationChart) {
+                gradationChart.destroy();
+            }
+
+            gradationChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [{
+                        label: '% Passing',
+                        data: dataPoints,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'logarithmic',
+                            title: { display: true, text: 'Sieve Size (mm)' },
+                            min: 0.1,
+                            max: 100,
+                            grid: { color: '#e2e8f0' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Percent Passing (%)' },
+                            min: 0,
+                            max: 100,
+                            grid: { color: '#e2e8f0' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw.y.toFixed(1) + '% Passing';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function resetSieve() {
+            const inputs = document.querySelectorAll('.sieve-input');
+            inputs.forEach(input => input.value = 0);
+            updateSieveCalc();
+        }
+
+
+        // --- Unit Weight Logic ---
+        function calcUnitWeight() {
+            // M = (G - T) / V
+            // % Voids = (S*W - M) / (S*W) * 100
+            const G = parseFloat(document.getElementById('uw-g').value);
+            const T = parseFloat(document.getElementById('uw-t').value);
+            const V = parseFloat(document.getElementById('uw-v').value);
+            const S = parseFloat(document.getElementById('uw-s').value);
+            const W = 1000; // Density of water kg/m3
+
+            if (isNaN(G) || isNaN(T) || isNaN(V) || V === 0) {
+                alert("Please enter valid values for G, T, and V.");
+                return;
+            }
+
+            const M = (G - T) / V;
+            document.getElementById('res-m').innerText = M.toFixed(2);
+
+            if (!isNaN(S) && S > 0) {
+                const voids = ((S * W - M) / (S * W)) * 100;
+                document.getElementById('res-voids').innerText = voids.toFixed(1) + '%';
+            } else {
+                document.getElementById('res-voids').innerText = "--";
+            }
+        }
+
+        // --- Quiz Logic ---
+        function checkQuiz() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+
+            if (q1 && q1.value === "correct") score++;
+            if (q2 && q2.value === "correct") score++;
+            if (q3 && q3.value === "correct") score++;
+
+            document.getElementById('score').innerText = score;
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+        }
+
+        // Init
+        window.addEventListener('load', () => {
+            initSieveTable();
+        });
+
+    </script>
+</body>
+</html>
